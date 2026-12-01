@@ -18,9 +18,9 @@ class PowerUp {
     chestCi = loadImage("chestC.png");
     chestOi = loadImage("chestO.png");
     if (type == 'a') {
-      powUpi =  loadImage("");
+      //powUpi =  loadImage("");
     } else if (type == 'b') {
-      powUpi =  loadImage("");
+      //powUpi =  loadImage("");
     }
     isOpen = false;
     isCollected = false;
