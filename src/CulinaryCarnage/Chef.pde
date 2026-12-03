@@ -190,7 +190,7 @@ class Chef {
 
   void melee() {
     if (player.meleeCooldown < 1) {
-      meleeCooldown = 75;
+      meleeCooldown = pu01.cooldown;
       meleeAnim--;
 
 
@@ -198,7 +198,7 @@ class Chef {
         attack.stop();
         meleeAnim = 25;
       }
-      meleeCooldown = 75;
+      meleeCooldown = pu01.cooldown;
     }
     if (meleeAnim < 1) {
       meleeAnim = 0;
