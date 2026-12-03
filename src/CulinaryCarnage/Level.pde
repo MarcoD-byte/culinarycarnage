@@ -3,7 +3,7 @@ class Level {
   int level, currentEnemyCount;
   IntList enemyxPosition, enemyyPosition, levelEnemyCounts, enemyType;
   PImage bg;
-  boolean dead;
+  boolean dead, win, finishedLastLevel;
 
   Level () {
     levelEnemyCounts = new IntList(0, 1, 1);
@@ -14,6 +14,8 @@ class Level {
     bg = loadImage("bg.png");
     bg.resize(800, 800);
     dead = false;
+    win = false;
+    finishedLastLevel = false;
   }
 
 
@@ -49,10 +51,18 @@ class Level {
       // Second level
       background(bg);
       spawn(2);
+      if (levelComplete()){
+        finishedLastLevel = true;
+      }
     } else if (level ==3) {
-      // First level
-    } else if (level ==4) {
-      // First level
+      // put level here
+    } else if (level ==99) {
+      // Win screen
+      win = true;
+      background(100);
+      fill(25);
+      text("You win!!!", width/2, height/2-50);
+      text("You have $" + ui.money + " coins", width/2, height/2+50);
     } else {
       // You died end screen
       dead = true;
@@ -70,7 +80,7 @@ class Level {
     for (int i= 0; levelEnemyCounts.get(level)>currentEnemyCount; i++) {
       //println(i);
       int a =0;
-      for (int k = 0; k<level; k++){
+      for (int k = 0; k<level; k++) {
         a += levelEnemyCounts.get(k);
       }
       enemies.add(new Enemy(enemyxPosition.get(a+i), enemyyPosition.get(a+i), enemyType.get(a+i)));
