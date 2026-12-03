@@ -1,13 +1,13 @@
 // Jonah Gong
 class Enemy {
-  int x, y, size, health, damage, type, chargeSpeed, attackDurationTime;
+  int x, y, size, health, maxHealth, damage, type, chargeSpeed, attackDurationTime, pfX, pfY;
   float speed;
   color c1;
   PImage enemyImage;
   boolean isAttacking, isStartedAttackDuration, isStartedAttackCd;
   char dir;
   Timer iFrames, moveCd, attackCd, attackDuration, staggerAttack;
-  //Types define the type of enemy, 1 = carrot, 2 = onion
+  //Types define the type of enemy, 1 = carrot, 2 = onion, 3 = unfinished
 
   Enemy(int x, int y, int type) {
     this.c1 = 255;
@@ -15,17 +15,31 @@ class Enemy {
       enemyImage = loadImage("carrot.png");
       speed = 2;
       size = 50;
+      maxHealth = 2;
       health = 2;
       damage = 1;
       attackDurationTime = 600;
+      
     }
     if (type == 2) {
       enemyImage = loadImage("onion.png");
       speed = 1;
       size = 75;
+      maxHealth = 4;
       health = 4;
       damage = 2;
       attackDurationTime = 1500;
+    }
+    if (type == 3) {
+      enemyImage = loadImage("onion.png");
+      speed = 4;
+      size = 75;
+      maxHealth = 10;
+      health = 10;
+      damage = 2;
+      attackDurationTime = 1500;
+      pfX = int(random(0,500));
+      pfY = int(random(0,500));
     }
     this.x = x;
     this.y = y;
@@ -47,9 +61,15 @@ class Enemy {
   }
 
   void display() {
-    //ellipseMode(CENTER);
-    //fill(c1);
-    //ellipse(x, y, 50, 50);
+    //jonah gong; health bar for enemy; currently incomplete
+    rectMode(CORNER);
+    //base rectangle for health bar
+    fill(125);
+    rect(x-10*maxHealth/2,y-40,maxHealth*10,7);
+    //active health display
+    fill(255,0,0);
+    rect (x-10*maxHealth/2,y-40,health*10,7);
+    noFill();
     imageMode (CENTER);
     textAlign (CENTER);
     tint(255,c1,c1);
@@ -58,26 +78,35 @@ class Enemy {
   }
 
   void move() {
-    int dx = (abs(player.x - x));
-    int dy = (abs(player.y - y));
-    if (isAttacking == false | type == 2) {
-      if (moveCd.isFinished() == true) {
-        if (dx > dy) {
-          if (x<player.x) {
-            x +=speed ;
+    //enemy pathfinding when targeting random location on screen
+    //enemy pathfinding when targeting player
+      //x and y numbers to determine how far from player
+      //enemy will move in the direction that has the most distance between them and the player
+      int dx = (abs(player.x - x));
+      int dy = (abs(player.y - y));
+      //carrot enemy will stop normal movement when attacking
+      if (isAttacking == false | type == 2) {
+        //enemy will not move
+        if (moveCd.isFinished() == true) {
+          if (dx > dy) {
+            if (x<player.x) {
+              x +=speed ;
+            } else {
+              x -= speed;
+            }
           } else {
-            x -= speed;
-          }
-        } else {
-          if (y<player.y) {
-            y +=speed ;
-          } else {
-            y -= speed;
+            if (y<player.y) {
+              y +=speed ;
+            } else {
+              y -= speed;
+            }
           }
         }
-      }
     }
+    
+    
   }
+
 
   void takeDamage(int d) {
     if (iFrames.isFinished() == true) {
@@ -89,7 +118,6 @@ class Enemy {
   }
 
   void attack() {
-    //staggers the initial attack so enemies aren't synced
     if (staggerAttack.isFinished() == true) {
     //attack cooldown is finished, attack starts
       if (attackCd.isFinished() == true) {
