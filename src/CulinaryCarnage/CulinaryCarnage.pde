@@ -23,6 +23,7 @@ void setup() {
   ui = new UI(player.health);
   attack = new Gif(this, "Melee.gif");
   heart = new Gif(this, "heart.gif");
+  pu01 = new PowerUp(0,0 ,'a');
   powups.add( new PowerUp (width/3, height/2, 'a'));
 }
 
@@ -73,7 +74,7 @@ void draw() {
       if (p.type == 'a') {
         // add to chef class
         //consider where to put variable
-        p.cooldown -=20;
+        pu01.cooldown -=20;
         powups.remove(p);
       } else if (p.type == 'b') {
         //code for powerup b
