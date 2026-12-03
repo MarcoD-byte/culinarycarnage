@@ -82,6 +82,13 @@ void draw() {
     }
   }
 
+  //PowerUp creation
+    if(l1.levelComplete()&& level ==1 && pu01.p1created == false) {
+    powups.add( new PowerUp (width*2/3, height/2, 'a'));
+    pu01.p1created = true;
+    }
+
+
     // manage player movenemtn between levels
   if (l1.levelComplete() && player.atREdge()) {
     l1.currentEnemyCount=0;
