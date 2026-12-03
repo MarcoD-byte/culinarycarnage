@@ -210,6 +210,8 @@ class Chef {
         meleeAnim = 25;
       }
       meleeCooldown = pu01.cooldown;
+    } else {
+      attacking = false;
     }
     if (meleeAnim < 1) {
       meleeAnim = 0;
