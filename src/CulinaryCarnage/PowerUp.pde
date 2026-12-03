@@ -3,7 +3,7 @@
 //possibly add a interaction function?
 class PowerUp {
   int x, y, size, health, speed, harm, cooldown;
-  boolean isHit, isCollected, isOpen;
+  boolean isHit, isCollected, isOpen, p1created, p2created;
   char type;
   PImage powUpi, chestCi, chestOi;
 
@@ -18,10 +18,12 @@ class PowerUp {
     cooldown = 75;
     chestCi = loadImage("chestC.png");
     chestOi = loadImage("chestO.png");
+    p1created = false;
+    p2created = false;
     if (type == 'a') {
-      //powUpi =  loadImage("");
+     // powUpi =  loadImage("");
     } else if (type == 'b') {
-      //powUpi =  loadImage("");
+     // powUpi =  loadImage("");
     }
     isOpen = false;
     isCollected = false;
