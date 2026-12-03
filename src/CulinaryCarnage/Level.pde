@@ -6,10 +6,10 @@ class Level {
   boolean dead, win, finishedLastLevel;
 
   Level () {
-    levelEnemyCounts = new IntList(0, 1, 1);
-    enemyxPosition = new IntList(400, 400);
-    enemyyPosition = new IntList(height/3, 2*height/3);
-    enemyType = new IntList(1, 2);
+    levelEnemyCounts = new IntList(0, 1, 1, 2);
+    enemyxPosition = new IntList(400, 400, 400, 400);
+    enemyyPosition = new IntList(height/3, 2*height/3, 100, 500);
+    enemyType = new IntList(1, 2, 1, 2);
     currentEnemyCount = 0;
     bg = loadImage("bg.png");
     bg.resize(800, 800);
@@ -23,6 +23,8 @@ class Level {
 
   //background01 = laodImage("url here");
   void level(int level) {
+    if (dead) level = 100;
+    if (finishedLastLevel) level = 99;
     if (level ==0) {
       // Tutorial level
       enemies.clear();
@@ -47,15 +49,17 @@ class Level {
       // First level
       background(bg);
       spawn(1);
+      if (levelComplete()) {
+        finishedLastLevel = true;
+      }
     } else if (level ==2) {
       // Second level
       background(bg);
       spawn(2);
-      if (levelComplete()){
-        finishedLastLevel = true;
-      }
     } else if (level ==3) {
-      // put level here
+      // third level
+      background(bg);
+      spawn(3);
     } else if (level ==99) {
       // Win screen
       win = true;
@@ -65,7 +69,6 @@ class Level {
       text("You have $" + ui.money + " coins", width/2, height/2+50);
     } else {
       // You died end screen
-      dead = true;
       enemies.clear();
       background(10);
       fill(#E89921, 95);
@@ -73,6 +76,7 @@ class Level {
       textAlign(CENTER);
       text("You Died", width/3, 100);
       text("Walk right to \n re-start", 2* width/3, 100);
+      dead = false;
     }
   }
 
