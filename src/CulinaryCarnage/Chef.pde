@@ -4,7 +4,7 @@ class Chef {
   // member variables
   PApplet parent;
 
-  int x, y, angle, health, meleeDamage, speed, meleeCooldown, meleeAnim, meleeX, meleeY, dashCooldown;
+  int x, y, angle, health, meleeDamage, speed, meleeCooldown, meleeAnim, meleeX, meleeY, dashCooldown, dashDuration, dashX, dashY;
   float meleeAngle;
   PImage front, back, left, right;
   Timer playerInvFrames;
@@ -16,8 +16,9 @@ class Chef {
   boolean movingRight = false;
   boolean movingLeft = false;
   boolean attacking = false;
+  boolean dashing = false;
 
-  // construct member variables
+  // Construct member variables
   Chef(PApplet app) {
     x = width/2;
     y = width/2;
@@ -30,7 +31,10 @@ class Chef {
     meleeCooldown = 75;
     meleeAnim = 25;
     meleeAngle = 0;
-    dashCooldown = 200;
+    dashCooldown = 125;
+    dashDuration = 30;
+    dashY = 125;
+    dashX = 125;
 
     playerInvFrames = new Timer(1000);
     playerInvFrames.start();
@@ -99,9 +103,9 @@ class Chef {
   // Member methods
 
   void update() {
-    meleeAnim -= 1;
-    meleeCooldown -= 1;
-
+    meleeAnim--;
+    meleeCooldown--;
+    dashCooldown--;
 
     if (angle == 2) {
       meleeAngle = 0;
@@ -147,19 +151,19 @@ class Chef {
 
     if (movingUp == true) {
       angle = 2;
-      y = y - speed;
+      y -= speed;
     }
     if (movingDown == true) {
       angle = 1;
-      y = y + speed;
+      y += speed;
     }
     if (movingLeft == true) {
       angle = 3;
-      x = x - speed;
+      x -= speed;
     }
     if (movingRight == true) {
       angle = 4;
-      x = x + speed;
+      x += speed;
     }
   }
 
@@ -186,9 +190,8 @@ class Chef {
 
   void melee() {
     if (player.meleeCooldown < 1) {
-      println("Melee");
       meleeCooldown = 75;
-      meleeAnim -= 1;
+      meleeAnim--;
 
 
       if (player.meleeAnim == 0) {
@@ -196,8 +199,6 @@ class Chef {
         meleeAnim = 25;
       }
       meleeCooldown = 75;
-    } else {
-      println("Cooldown: " + player.meleeCooldown);
     }
     if (meleeAnim < 1) {
       meleeAnim = 0;
@@ -213,18 +214,34 @@ class Chef {
   }
 
   void dash() {
-    speed = 6;
-    if (dashCooldown < 1) {
-      dashCooldown -= 1;
+    dashCooldown = 0;
+    dashCooldown = 125;
+    dashCooldown--;
+    dashDuration--;
+    if (dashDuration > 0) {
       if (angle == 1) {
-        y = y + speed;
-      } else if (angle == 2) {
-        y = y - speed;
-      } else if (angle == 3) {
-        x = x - speed;
-      } else if (angle == 4) {
-        x = x + speed;
+        y += dashY;
       }
+      if (angle == 2) {
+        y -= dashY;
+      }
+      if (angle == 3) {
+        x -= dashX;
+      }
+      if (angle == 4) {
+        x += dashX;
+      }
+
+      if (movingUp && movingRight == true || movingUp && movingLeft == true) {
+        y -= dashY;
+      }
+      if (movingDown && movingRight == true || movingDown && movingLeft == true) {
+        y += dashY;
+      }
+    }
+
+    if (dashDuration < 0) {
+      dashing = false;
     }
   }
 }
