@@ -49,9 +49,9 @@ class Level {
       // First level
       background(bg);
       spawn(1);
-      if (levelComplete()) {
-        finishedLastLevel = true;
-      }
+      //if (levelComplete()) {
+        //finishedLastLevel = true;
+      //}
     } else if (level ==2) {
       // Second level
       background(bg);
