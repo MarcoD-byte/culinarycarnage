@@ -161,7 +161,7 @@ class Chef {
       dashY -= 15;
     }
 
-    if (movingUp == true) {
+    if (movingUp == true ) {
       angle = 2;
       y -= speed;
     }
@@ -173,7 +173,7 @@ class Chef {
       angle = 3;
       x -= speed;
     }
-    if (movingRight == true) {
+    if (movingRight == true && !atREdge()) {
       angle = 4;
       x += speed;
     }
