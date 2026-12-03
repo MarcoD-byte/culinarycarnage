@@ -81,21 +81,34 @@ void draw() {
     }
   }
 
-    if (l1.levelComplete() && player.atREdge()) {
+    // manage player movenemtn between levels
+  if (l1.levelComplete() && player.atREdge()) {
     l1.currentEnemyCount=0;
     player.relocate(25, 3*height/4);
     enemies.clear();
-    if(l1.dead){
-      level=1;
+    if (l1.dead) {
+      level=0;
       l1.dead = false;
-    }else{
+    } else if (l1.finishedLastLevel) {
+      if (level!=99)level = 99;
+      if (level ==99) {
+        l1.finishedLastLevel = false;
+      }
+    } else if (!l1.finishedLastLevel && level ==99) {
+      level = 0;
+    } else {
       level++;
     }
-  }else if(player.atLEdge()){
-   enemies.clear();
-   l1.currentEnemyCount=0;
-   level--;
-   player.relocate(width-100, height/4);
+  } else if (player.atLEdge()) {
+    if (level == 99) {
+      level = 99;
+      player.relocate(width/2, height/2);
+    } else {
+      enemies.clear();
+      l1.currentEnemyCount=0;
+      level--;
+      player.relocate(width-100, height/4);
+    }
   }
 }
 
