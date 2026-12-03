@@ -95,7 +95,7 @@ void draw() {
     player.relocate(25, 3*height/4);
     enemies.clear();
     if (l1.finishedLastLevel) level = 99;
-    else if (!l1.finishedLastLevel && level ==99) {
+    else if (!l1.finishedLastLevel && level == 100 || level == 99) {
       level = 0;
     } else {
       level++;
