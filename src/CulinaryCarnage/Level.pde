@@ -28,7 +28,6 @@ class Level {
       // Tutorial level
       enemies.clear();
       spawn(0);
-
       //replace background with image
       background(bg);
       fill(#E89921, 95);
@@ -67,7 +66,7 @@ class Level {
       text("You win!!!", width/2, height/2-50);
       text("You have $" + ui.money + " coins", width/2, height/2+50);
       finishedLastLevel = false;
-    } else {
+    } else if (level ==100) {
       // You died end screen
       enemies.clear();
       background(10);
