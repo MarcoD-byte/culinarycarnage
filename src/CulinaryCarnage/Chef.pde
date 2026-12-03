@@ -107,6 +107,11 @@ class Chef {
     meleeCooldown--;
     dashCooldown--;
 
+    if (angle == 1 || angle == 2 || angle == 3 || angle == 4) {
+      dashY = 125;
+      dashX = 125;
+    }
+
     if (angle == 2) {
       meleeAngle = 0;
       meleeY = y - 28;
@@ -131,23 +136,30 @@ class Chef {
       meleeAngle = HALF_PI/2;
       meleeX = x + 28;
       meleeY = y - 28;
+      dashX -= 15;
+      dashY -= 15;
     }
     if (movingUp && movingLeft == true) {
       meleeAngle = -HALF_PI/2;
       meleeX = x - 28;
       meleeY = y - 28;
+      dashX -= 15;
+      dashY -= 15;
     }
     if (movingDown && movingRight == true) {
       meleeAngle = 10200;
       meleeX = x + 28;
       meleeY = y + 28;
+      dashX -= 15;
+      dashY -= 15;
     }
     if (movingDown && movingLeft == true) {
       meleeAngle = -10200;
       meleeX = x - 28;
       meleeY = y + 28;
+      dashX -= 15;
+      dashY -= 15;
     }
-
 
     if (movingUp == true) {
       angle = 2;
@@ -192,7 +204,6 @@ class Chef {
     if (player.meleeCooldown < 1) {
       meleeCooldown = pu01.cooldown;
       meleeAnim--;
-
 
       if (player.meleeAnim == 0) {
         attack.stop();
