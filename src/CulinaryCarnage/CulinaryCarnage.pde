@@ -110,7 +110,8 @@ void keyPressed() {
   if (key == 'w') player.movingUp = true;
   if (key == 's') player.movingDown = true;
   if (key == 'a') player.movingLeft = true;
-  if (key == 'd') player.movingRight = true;
+  if (key == 'd' && !player.atREdge()) player.movingRight = true;
+  else if (player.atREdge()) player.movingRight = false;
 
  if (keyCode == 32) {
     if (player.meleeCooldown < 1) {
