@@ -24,7 +24,6 @@ class Level {
   //background01 = laodImage("url here");
   void level(int level) {
     if (dead) level = 100;
-    if (finishedLastLevel) level = 99;
     if (level ==0) {
       // Tutorial level
       enemies.clear();
@@ -49,9 +48,6 @@ class Level {
       // First level
       background(bg);
       spawn(1);
-      //if (levelComplete()) {
-        //finishedLastLevel = true;
-      //}
     } else if (level ==2) {
       // Second level
       background(bg);
@@ -60,6 +56,9 @@ class Level {
       // third level
       background(bg);
       spawn(3);
+      if (levelComplete()) {
+        finishedLastLevel = true;
+      }
     } else if (level ==99) {
       // Win screen
       win = true;
@@ -67,6 +66,7 @@ class Level {
       fill(25);
       text("You win!!!", width/2, height/2-50);
       text("You have $" + ui.money + " coins", width/2, height/2+50);
+      finishedLastLevel = false;
     } else {
       // You died end screen
       enemies.clear();
