@@ -33,8 +33,6 @@ class Chef {
     meleeAngle = 0;
     dashCooldown = 125;
     dashDuration = 30;
-    dashY = 125;
-    dashX = 125;
 
     playerInvFrames = new Timer(1000);
     playerInvFrames.start();
@@ -97,7 +95,7 @@ class Chef {
       attack.noLoop();
     }
     textAlign(CENTER);
-    text(health, x, y);
+    //text(health, x, y);
   }
 
   // Member methods
@@ -108,8 +106,8 @@ class Chef {
     dashCooldown--;
 
     if (angle == 1 || angle == 2 || angle == 3 || angle == 4) {
-      dashY = 125;
-      dashX = 125;
+      dashY = 100;
+      dashX = 100;
     }
 
     if (angle == 2) {
@@ -161,7 +159,7 @@ class Chef {
       dashY -= 15;
     }
 
-    if (movingUp == true ) {
+    if (movingUp == true) {
       angle = 2;
       y -= speed;
     }
@@ -173,7 +171,7 @@ class Chef {
       angle = 3;
       x -= speed;
     }
-    if (movingRight == true && !atREdge()) {
+    if (movingRight == true) {
       angle = 4;
       x += speed;
     }
@@ -217,6 +215,7 @@ class Chef {
       meleeAnim = 0;
     }
   }
+
 
   void takeDamage(int d) {
     if (playerInvFrames.isFinished() == true) {
