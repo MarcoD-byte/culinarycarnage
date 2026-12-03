@@ -15,6 +15,7 @@ class PowerUp {
     this.y = y;
     size = 10;
     this.type = type;
+    cooldown = 75;
     chestCi = loadImage("chestC.png");
     chestOi = loadImage("chestO.png");
     if (type == 'a') {
