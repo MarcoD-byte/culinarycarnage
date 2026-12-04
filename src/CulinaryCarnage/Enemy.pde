@@ -1,16 +1,23 @@
 // Jonah Gong
 class Enemy {
-  int x, y, size, health, maxHealth, damage, type, chargeSpeed, attackDurationTime, pfX, pfY;
+  int x, y, size, health, maxHealth, damage, type, chargeSpeed, attackDurationTime, pfX, pfY, attackCooldownTime;
   float speed;
   color c1;
   PImage enemyImage;
   boolean isAttacking, isStartedAttackDuration, isStartedAttackCd;
   char dir;
   Timer iFrames, moveCd, attackCd, attackDuration, staggerAttack;
-  //Types define the type of enemy, 1 = carrot, 2 = onion, 3 = unfinished
+  //Types define the type of enemy, 1 = carrot , 2 = onion, 3 = potato
+  //carrot: These enemies are meant to be fast but with low health, with their main threat being their mobility and dash attack
+  //onion: These enemies are meant to be slower and tankier, with their main threat being their health pool and increased speed attack
+  //potato: These enemies are meant to be the simplest enemy, mostly used to teach players basic combat in early rooms, 
+  //and then to be annoying to deal with in combination with more difficult enemies
+  //potato splitter: This enemy is large and tanky, but with almost no mobility. It also has the ability to split into three smaller potato enemies upon death
+  //its main threats are its size and the enemies that it spawns upon death
 
   Enemy(int x, int y, int type) {
     this.c1 = 255;
+    //carrot varient
     if (type == 1) {
       enemyImage = loadImage("carrot.png");
       speed = 2;
@@ -19,34 +26,46 @@ class Enemy {
       health = 2;
       damage = 1;
       attackDurationTime = 600;
-      
+      attackCooldownTime = 3700;
     }
+    //onion varient
     if (type == 2) {
       enemyImage = loadImage("onion.png");
       speed = 1;
       size = 75;
-      maxHealth = 4;
-      health = 4;
+      maxHealth = 6;
+      health = 6;
+      damage = 2;
+      attackDurationTime = 1500;
+      attackCooldownTime = 4000;
+    }
+    //potato varient
+    if (type == 3) {
+      enemyImage = loadImage("seaweedImageV1.png");
+      speed = 1;
+      size = 50;
+      maxHealth = 2;
+      health = 2;
       damage = 2;
       attackDurationTime = 1500;
     }
-    if (type == 3) {
-      enemyImage = loadImage("onion.png");
-      speed = 4;
-      size = 75;
-      maxHealth = 10;
-      health = 10;
+    //splitter potato varient
+    if (type == 4) {
+      enemyImage = loadImage("seaweedImageV1.png");
+      speed = 1;
+      size = 200;
+      maxHealth = 5;
+      health = 5;
       damage = 2;
-      attackDurationTime = 1500;
-      pfX = int(random(0,500));
-      pfY = int(random(0,500));
+      attackDurationTime = 5000;
+      attackCooldownTime = 1000;
     }
     this.x = x;
     this.y = y;
     this.type = type;
     iFrames = new Timer(1000);
     moveCd = new Timer(800);
-    attackCd = new Timer(4000);
+    attackCd = new Timer(attackCooldownTime);
     attackDuration = new Timer(attackDurationTime);
     
     staggerAttack = new Timer(int(random(8000)));
@@ -65,10 +84,10 @@ class Enemy {
     rectMode(CORNER);
     //base rectangle for health bar
     fill(125);
-    rect(x-10*maxHealth/2,y-40,maxHealth*10,7);
+    rect(x-10*maxHealth/2,y-(20+size/2),maxHealth*10,7);
     //active health display
     fill(255,0,0);
-    rect (x-10*maxHealth/2,y-40,health*10,7);
+    rect (x-10*maxHealth/2,y-(20+size/2),health*10,7);
     noFill();
     imageMode (CENTER);
     textAlign (CENTER);
@@ -85,7 +104,7 @@ class Enemy {
       int dx = (abs(player.x - x));
       int dy = (abs(player.y - y));
       //carrot enemy will stop normal movement when attacking
-      if (isAttacking == false | type == 2) {
+      if (isAttacking == false | type == 2 ) {
         //enemy will not move
         if (moveCd.isFinished() == true) {
           if (dx > dy) {
@@ -144,6 +163,9 @@ class Enemy {
   
           isStartedAttackCd = false;
           attackDuration.start();
+          if (type == 3 || type == 4) {
+            isAttacking = false;
+          }
         }
       }
       
@@ -186,7 +208,7 @@ class Enemy {
         //onion speedup attack
         
         if (type == 2) {
-          speed = 4;
+          speed = 2;
         }
       }
     }
