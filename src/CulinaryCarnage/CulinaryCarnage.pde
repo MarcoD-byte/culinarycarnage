@@ -63,6 +63,11 @@ void draw() {
              ui.money+=2; 
             } 
           }
+        if (e.type == 4){
+         enemies.add(new Enemy(e.x+70,e.y,3));
+         enemies.add(new Enemy(e.x,e.y-70,3));
+         enemies.add(new Enemy(e.x-70,e.y+70,3));
+       }
       }
   }
 
