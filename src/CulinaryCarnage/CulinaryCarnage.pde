@@ -90,7 +90,7 @@ void draw() {
 
 
     // manage player movenemtn between levels
-  if (l1.levelComplete() && player.atREdge()) {
+ if (l1.levelComplete() && player.atREdge()) {
     l1.currentEnemyCount=0;
     player.relocate(25, 3*height/4);
     enemies.clear();
