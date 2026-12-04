@@ -110,29 +110,28 @@ void draw() {
 }
 
 void keyPressed() {
-    if (key == 'w') player.movingUp = true;
+  if (key == 'w') player.movingUp = true;
   if (key == 's') player.movingDown = true;
   if (key == 'a') player.movingLeft = true;
-  if (player.atLEdge()) player.movingLeft = false;
   if (key == 'd' && !player.atREdge()) player.movingRight = true;
-  if (player.atREdge()) player.movingRight = false;
-  if (!keyPressed && player.movingUp || player.movingDown || player.movingLeft || player.movingRight == true) {
+  else if (player.atREdge()) player.movingRight = false;
+  if (!keyPressed || player.y == player.y + player.speed || player.x == player.x + player.speed) {
     player.idle = true;
   }
   if (key == 'w' || key == 's' || key == 'a' || key == 'd') {
     player.idle = false;
   }
 
- if (keyCode == 32) {
+  if (keyCode == 32) {
     if (player.meleeCooldown < 1) {
       player.attacking = true;
-    }else {
+    } else {
       println("Cooldown: " + player.meleeCooldown);
     }
     attack.jump(0);
     player.melee();
   }
-if (key == 'f') {
+  if (key == 'f') {
     for (PowerUp p : powups) {
       if (p.isClose(player) == true) {
         if (p.isOpen == false) {
@@ -144,7 +143,7 @@ if (key == 'f') {
     }
   }
 
-if (keyCode == 16) {
+  if (keyCode == 16) {
     if (player.dashCooldown < 1) {
       player.dashing = true;
       player.dash();
