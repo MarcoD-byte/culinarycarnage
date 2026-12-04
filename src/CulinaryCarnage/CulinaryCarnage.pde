@@ -91,6 +91,7 @@ void draw() {
 
     // manage player movenemtn between levels
  if (l1.levelComplete() && player.atREdge()) {
+    l1.x = int(random(1,4));
     l1.currentEnemyCount=0;
     player.relocate(25, 3*height/4);
     enemies.clear();
@@ -101,6 +102,7 @@ void draw() {
       level++;
     }
   } else if (player.atLEdge()) {
+    l1.x = int(random(1,4));
     if (level == 99) {
       level = 99;
       player.relocate(width/2, height/2);
