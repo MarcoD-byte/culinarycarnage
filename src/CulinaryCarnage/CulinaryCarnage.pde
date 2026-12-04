@@ -111,11 +111,21 @@ void draw() {
   } else if (player.atLEdge()) {
     player.movingLeft = false;
   }
+   if ( player.y<25) {
+     player.movingUp = false;
+     player.relocate(player.x, 25);
+   }
+   if (player.y>(height-25)){
+    player.movingDown =  false;
+    player.relocate(player.x, height-25);
+   }
+  
+  
 }
 
 void keyPressed() {
-  if (key == 'w') player.movingUp = true;
-  if (key == 's') player.movingDown = true;
+  if (key == 'w' && player.y>25) player.movingUp = true;
+  if (key == 's' && player.y<(height-25)) player.movingDown = true;
   if (key == 'a' && !player.atLEdge()) player.movingLeft = true;
   if (key == 'd' && !player.atREdge()) player.movingRight = true;
   if (!keyPressed || player.y == player.y + player.speed || player.x == player.x + player.speed) {
