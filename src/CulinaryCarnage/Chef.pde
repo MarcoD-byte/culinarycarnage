@@ -17,6 +17,7 @@ class Chef {
   boolean movingLeft = false;
   boolean attacking = false;
   boolean dashing = false;
+  boolean idle = true;
 
   // Construct member variables
   Chef(PApplet app) {
@@ -108,6 +109,12 @@ class Chef {
     if (angle == 1 || angle == 2 || angle == 3 || angle == 4) {
       dashY = 100;
       dashX = 100;
+    }
+
+    if (idle == true) {
+      speed = 0;
+    } else {
+      speed = 3;
     }
 
     if (angle == 2) {
@@ -216,11 +223,10 @@ class Chef {
     }
   }
 
-
   void takeDamage(int d) {
     if (playerInvFrames.isFinished() == true) {
       health -= d;
-      println("selfdamagetaken");
+      //println("selfdamagetaken");
       playerInvFrames.start();
     }
   }
