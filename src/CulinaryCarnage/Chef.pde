@@ -33,7 +33,7 @@ class Chef {
     meleeAnim = 25;
     meleeAngle = 0;
     dashCooldown = 125;
-    dashDuration = 30;
+    dashDuration = 10;
 
     playerInvFrames = new Timer(1000);
     playerInvFrames.start();
@@ -74,7 +74,7 @@ class Chef {
     }
     if (angle == 4 && movingRight == true) {
       image(walkr, x, y);
-    } else if (angle == 4) {
+    } else if (angle == 4 && movingRight == false) {
       image(right, x, y);
     }
 
@@ -232,7 +232,6 @@ class Chef {
   }
 
   void dash() {
-    dashCooldown = 0;
     dashCooldown = 125;
     dashCooldown--;
     dashDuration--;
@@ -258,8 +257,9 @@ class Chef {
       }
     }
 
-    if (dashDuration < 0) {
+    if (dashDuration < 1) {
       dashing = false;
+      dashDuration = 0;
     }
   }
 }
