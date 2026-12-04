@@ -121,11 +121,12 @@ void draw() {
 }
 
 void keyPressed() {
-  if (key == 'w') player.movingUp = true;
+    if (key == 'w') player.movingUp = true;
   if (key == 's') player.movingDown = true;
   if (key == 'a') player.movingLeft = true;
+  if (player.atLEdge()) player.movingLeft = false;
   if (key == 'd' && !player.atREdge()) player.movingRight = true;
-  else if (player.atREdge()) player.movingRight = false;
+  if (player.atREdge()) player.movingRight = false;
   if (!keyPressed && player.movingUp || player.movingDown || player.movingLeft || player.movingRight == true) {
     player.idle = true;
   }
