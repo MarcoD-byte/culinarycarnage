@@ -106,18 +106,7 @@ void draw() {
     } else {
       level++;
     }
-  } else if (player.atLEdge()) {
-    l1.x = int(random(1,4));
-    if (level == 99) {
-      level = 99;
-      player.relocate(width/2, height/2);
-    } else {
-      enemies.clear();
-      l1.currentEnemyCount=0;
-      level--;
-      player.relocate(width-100, height/4);
-    }
-  }
+  } 
 }
 
 void keyPressed() {
