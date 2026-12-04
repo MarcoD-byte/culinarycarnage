@@ -95,26 +95,29 @@ void draw() {
 
 
     // manage player movenemtn between levels
- if (l1.levelComplete() && player.atREdge()) {
-    l1.x = int(random(1,4));
-    l1.currentEnemyCount=0;
-    player.relocate(25, 3*height/4);
-    enemies.clear();
-    if (l1.finishedLastLevel) level = 99;
-    else if (!l1.finishedLastLevel && level == 100 || level == 99) {
-      level = 0;
-    } else {
-      level++;
-    }
-  } 
+ if (player.atREdge()) {
+    if (l1.levelComplete()) {
+      l1.x = int(random(1, 4));
+      l1.currentEnemyCount=0;
+      player.relocate(25, 3*height/4);
+      enemies.clear();
+      if (l1.finishedLastLevel) level = 99;
+      else if (!l1.finishedLastLevel && level == 100 || level == 99) {
+        level = 0;
+      } else {
+        level++;
+      }
+    } else player.movingRight = false;
+  } else if (player.atLEdge()) {
+    player.movingLeft = false;
+  }
 }
 
 void keyPressed() {
   if (key == 'w') player.movingUp = true;
   if (key == 's') player.movingDown = true;
-  if (key == 'a') player.movingLeft = true;
+  if (key == 'a' && !player.atLEdge()) player.movingLeft = true;
   if (key == 'd' && !player.atREdge()) player.movingRight = true;
-  else if (player.atREdge()) player.movingRight = false;
   if (!keyPressed || player.y == player.y + player.speed || player.x == player.x + player.speed) {
     player.idle = true;
   }
