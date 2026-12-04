@@ -1,6 +1,6 @@
 // Marco DalCanto
 class Level {
-  int level, currentEnemyCount;
+  int level, currentEnemyCount, x;
   IntList enemyxPosition, enemyyPosition, levelEnemyCounts, enemyType;
   PImage bg;
   boolean dead, win, finishedLastLevel;
@@ -16,6 +16,7 @@ class Level {
     dead = false;
     win = false;
     finishedLastLevel = false;
+    x= int(random(1, 4));
   }
 
 
@@ -43,28 +44,28 @@ class Level {
       fill(150, 50);
       textSize(15);
       text("Game made by Franklin, Jonah, Marco, and Sarah", width/2, height-100);
-    } else if (level ==1) {
+    } else if (level <99) {
       // First level
       background(bg);
-      spawn(1);
-    } else if (level ==2) {
-      // Second level
-      background(bg);
-      spawn(2);
-    } else if (level ==3) {
-      // third level
-      background(bg);
-      spawn(3);
-      if (levelComplete()) {
-        finishedLastLevel = true;
+      prompt(x);
+      spawn(level);
+      if (level ==3 && levelComplete()){
+       finishedLastLevel = true; 
       }
     } else if (level ==99) {
       // Win screen
       win = true;
       background(100);
       fill(25);
+      textSize(30);
+
       text("You win!!!", width/2, height/2-50);
       text("You have $" + ui.money + " coins", width/2, height/2+50);
+      fill(175);
+      textSize(15);
+      text("Walk right to restart", width/2, height - 100);
+
+
       finishedLastLevel = false;
     } else if (level ==100) {
       // You died end screen
@@ -96,6 +97,23 @@ class Level {
       return true;
     } else {
       return false;
+    }
+  }
+  void prompt (int x) {
+    fill(#E89921, 95);
+    textSize(30);
+    textAlign(CENTER);
+    rectMode(CENTER);
+    if (levelComplete()) {
+      if (!finishedLastLevel) {
+        if (x ==1) text("EXIT \nThis way", width-150, height/2-(height/5));
+        else if (x==2) text("Keep \ngoing!", width-150, height/2-(height/5));
+        else if (x==3) text("Continue on\nYour way", width-150, height/2-(height/5));
+        else if (x ==4) text("Nice Work\nDon't give up!", width-150, height/2-(height/5));
+      } else text("That was\nthe last!", width-150, height/2-(height/5));
+      for (int i =0; i<4; i++) {
+        triangle (width-(25*i) -125, height/2-25, width -(25*i) -125, height/2 -75, width - (25*i)-100, height/2-50);
+      }
     }
   }
 }
