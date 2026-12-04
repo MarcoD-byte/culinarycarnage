@@ -119,7 +119,7 @@ void keyPressed() {
   if (key == 'a') player.movingLeft = true;
   if (key == 'd' && !player.atREdge()) player.movingRight = true;
   else if (player.atREdge()) player.movingRight = false;
-  if (!keyPressed) {
+  if (!keyPressed && player.movingUp || player.movingDown || player.movingLeft || player.movingRight == true) {
     player.idle = true;
   }
   if (key == 'w' || key == 's' || key == 'a' || key == 'd') {
