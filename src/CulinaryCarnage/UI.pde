@@ -3,7 +3,7 @@ class UI {
   //vars
   int health, heartCount, money;
   ArrayList<Heart> hearts = new ArrayList <Heart>();
-
+  boolean tint;
   //constructor
   UI (int health) {
     heartCount = 0;
@@ -47,13 +47,16 @@ class UI {
       stroke(3);
       rect(750, 100, 760, 20);
       noStroke();
+      if(tint) tint(#BCA809);
+        else noTint();
       if (player.meleeCooldown>0) {
-        fill(255/player.meleeCooldown*3.4);
+        fill(255/player.meleeCooldown*3.4+100);
         rect(750, 100, 760, 20+((75*player.meleeCooldown)/75));
       } else {
         fill(255);
         rect(750, 100, 760, 20);
       }
+      noTint();
       // Display money count
       fill(#D6A51E);
       text("$" + money, 675, 45);
