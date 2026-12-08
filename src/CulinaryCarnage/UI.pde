@@ -3,12 +3,16 @@ class UI {
   //vars
   int health, heartCount, money;
   ArrayList<Heart> hearts = new ArrayList <Heart>();
-  boolean tint;
+  boolean mtint, dtint;
+  
+  
   //constructor
   UI (int health) {
     heartCount = 0;
     this.health = health;
     money = 0;
+    mtint = false;
+    dtint = false;
   }
 
 
@@ -47,14 +51,36 @@ class UI {
       stroke(3);
       rect(750, 100, 760, 20);
       noStroke();
-      if(tint) tint(#BCA809);
-        else noTint();
       if (player.meleeCooldown>0) {
-        fill(255/player.meleeCooldown*3.4+100);
+        if (mtint) fill (#7CB251, 3400/player.meleeCooldown);
+        else fill(255/player.meleeCooldown*3.4+100);
         rect(750, 100, 760, 20+((75*player.meleeCooldown)/75));
       } else {
-        fill(255);
+        if (mtint) fill(#7CB251);
+        else fill(255);
         rect(750, 100, 760, 20);
+      }
+      noTint();
+      // Display money count
+      fill(#D6A51E);
+      text("$" + money, 675, 45);
+
+
+
+      // dash reload bar
+      rectMode(CORNERS);
+      noFill();
+      stroke(3);
+      rect(750, 100, 760, 20);
+      noStroke();
+      if (player.dashCooldown>0) {
+        if (dtint) fill (#7CB251, 3400/player.dashCooldown);
+        else fill(255/player.dashCooldown*3.4+100);
+        rect(600, 150, 600+(125-player.dashCooldown), 140);
+      } else {
+        if (dtint) fill(#7CB251);
+        else fill(255);
+        rect(600, 150, 725, 140);
       }
       noTint();
       // Display money count
@@ -62,11 +88,10 @@ class UI {
       text("$" + money, 675, 45);
     }
   }
-
-  //void damaged() {
-  //  Heart h = hearts.get(health-1);
-  //  h.animate();
-  //}
-
-  // add method for cooldown timer
 }
+//void damaged() {
+//  Heart h = hearts.get(health-1);
+//  h.animate();
+//}
+
+// add method for cooldown timer
