@@ -7,7 +7,7 @@ class Enemy {
   boolean isAttacking, isStartedAttackDuration, isStartedAttackCd;
   char dir;
   Timer iFrames, moveCd, attackCd, attackDuration, staggerAttack;
-  //Types define the type of enemy, 1 = carrot , 2 = onion, 3 = potato
+  //Types define the type of enemy, 1 = carrot , 2 = onion, 3 = potato, 4 = potatoSplitter
   //carrot: These enemies are meant to be fast but with low health, with their main threat being their mobility and dash attack
   //onion: These enemies are meant to be slower and tankier, with their main threat being their health pool and increased speed attack
   //potato: These enemies are meant to be the simplest enemy, mostly used to teach players basic combat in early rooms, 
