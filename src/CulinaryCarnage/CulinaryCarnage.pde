@@ -127,10 +127,30 @@ void draw() {
 }
 
 void keyPressed() {
-  if (key == 'w' && player.y>25) player.movingUp = true;
-  if (key == 's' && player.y<(height-25)) player.movingDown = true;
-  if (key == 'a' && !player.atLEdge()) player.movingLeft = true;
-  if (key == 'd' && !player.atREdge()) player.movingRight = true;
+  if (key == 'w' && player.y>25) {
+    if (player.movingDown == true) {
+      player.movingDown = false;
+    }
+    player.movingUp = true;
+  }
+  if (key == 's' && player.y<(height-25)) {
+    if (player.movingUp == true) {
+      player.movingUp = false;
+    }
+    player.movingDown = true;
+  }
+  if (key == 'a' && !player.atLEdge()) {
+    if (player.movingRight == true) {
+      player.movingRight = false;
+    }
+    player.movingLeft = true;
+  }
+  if (key == 'd' && !player.atREdge()) {
+    if (player.movingLeft == true) {
+      player.movingLeft = false;
+    }
+    player.movingRight = true;
+  }
 
   if (keyCode == 32) {
     if (player.meleeCooldown < 1) {
