@@ -41,7 +41,7 @@ class Enemy {
     }
     //potato varient
     if (type == 3) {
-      enemyImage = loadImage("seaweedImageV1.png");
+      enemyImage = loadImage("potato.png");
       speed = 1;
       size = 50;
       maxHealth = 2;
@@ -51,7 +51,7 @@ class Enemy {
     }
     //splitter potato varient
     if (type == 4) {
-      enemyImage = loadImage("seaweedImageV1.png");
+      enemyImage = loadImage("potato.png");
       speed = 1;
       size = 200;
       maxHealth = 5;
