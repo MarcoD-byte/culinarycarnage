@@ -155,12 +155,9 @@ void keyPressed() {
 
   if (keyCode == 16) {
     if (player.dashCooldown < 1) {
-      player.dashing = true;
       player.dash();
-    } else {
-      player.dashing = false;
-    }
   }
+}
 }
 
 void keyReleased() {
