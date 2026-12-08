@@ -107,8 +107,15 @@ class Chef {
     dashCooldown--;
 
     if (angle == 1 || angle == 2 || angle == 3 || angle == 4) {
-      dashY = 100;
-      dashX = 100;
+      dashY = 90;
+      dashX = 90;
+    }
+    if (!keyPressed) {
+      if (movingLeft == true || movingRight == true || movingUp == true || movingDown == true) {
+        idle = true;
+      } else {
+        idle = false;
+      }
     }
 
     if (idle == true) {
