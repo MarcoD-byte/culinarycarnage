@@ -129,12 +129,6 @@ void keyPressed() {
   if (key == 's' && player.y<(height-25)) player.movingDown = true;
   if (key == 'a' && !player.atLEdge()) player.movingLeft = true;
   if (key == 'd' && !player.atREdge()) player.movingRight = true;
-  if (!keyPressed || player.y == player.y + player.speed || player.x == player.x + player.speed) {
-    player.idle = true;
-  }
-  if (key == 'w' || key == 's' || key == 'a' || key == 'd') {
-    player.idle = false;
-  }
 
   if (keyCode == 32) {
     if (player.meleeCooldown < 1) {
