@@ -4,7 +4,7 @@ class Chef {
   // member variables
   PApplet parent;
 
-  int x, y, angle, health, meleeDamage, speed, meleeCooldown, meleeAnim, meleeX, meleeY, dashCooldown, dashDuration, dashX, dashY;
+  int x, y, angle, health, meleeDamage, speed, meleeCooldown, meleeAnim, meleeX, meleeY, dashCooldown, dashDuration, dashX, dashY, c1;
   float meleeAngle;
   PImage front, back, left, right;
   Timer playerInvFrames;
@@ -34,6 +34,7 @@ class Chef {
     meleeAngle = 0;
     dashCooldown = 125;
     dashDuration = 10;
+    c1 = 255;
 
     playerInvFrames = new Timer(1000);
     playerInvFrames.start();
@@ -56,6 +57,7 @@ class Chef {
   void display() {
 
     imageMode(CENTER);
+    tint(255, c1, c1);
 
     if (angle == 1 && movingDown == true) {
       image(walkd, x, y);
@@ -96,6 +98,8 @@ class Chef {
       attack.noLoop();
     }
     textAlign(CENTER);
+
+    noTint();
     //text(health, x, y);
   }
 
@@ -105,6 +109,9 @@ class Chef {
     meleeAnim--;
     meleeCooldown--;
     dashCooldown--;
+    if (playerInvFrames.isFinished() == true) {
+      c1 = 255;
+    }
 
     if (angle == 1 || angle == 2 || angle == 3 || angle == 4) {
       dashY = 90;
@@ -234,6 +241,7 @@ class Chef {
     if (playerInvFrames.isFinished() == true) {
       health -= d;
       //println("selfdamagetaken");
+      c1 = 170;
       playerInvFrames.start();
     }
   }
