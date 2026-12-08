@@ -107,6 +107,8 @@ void draw() {
         level = 0;
       } else {
         level++;
+        ui.levelUp.start();
+
       }
     } else player.movingRight = false;
   } else if (player.atLEdge()) {
