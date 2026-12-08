@@ -4,6 +4,7 @@ class UI {
   int health, heartCount, money;
   ArrayList<Heart> hearts = new ArrayList <Heart>();
   boolean mtint, dtint;
+  Timer levelUp;
   
   
   //constructor
@@ -13,6 +14,7 @@ class UI {
     money = 0;
     mtint = false;
     dtint = false;
+    levelUp = new Timer(500);
   }
 
 
@@ -42,7 +44,13 @@ class UI {
         Heart h = hearts.get(i);
         h.display();
       }
+      
+      
+      // Display level
       fill(#E89921);
+      if (levelUp.isFinished()){
+       textSize(25); 
+      }else textSize(50);
       text("Level: "+level, 550, 130);
 
       // playerCooldown bar
@@ -61,8 +69,10 @@ class UI {
         rect(750, 100, 760, 20);
       }
       noTint();
+      
       // Display money count
       fill(#D6A51E);
+      textSize(25);
       text("$" + money, 675, 45);
 
 
@@ -83,9 +93,6 @@ class UI {
         rect(600, 150, 725, 140);
       }
       noTint();
-      // Display money count
-      fill(#D6A51E);
-      text("$" + money, 675, 45);
     }
   }
 }
