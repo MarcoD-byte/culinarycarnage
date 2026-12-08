@@ -81,6 +81,7 @@ void draw() {
         //consider where to put variable
         pu01.cooldown -=20;
         powups.remove(p);
+        ui.tint = true;
       } else if (p.type == 'b') {
         //code for powerup b
       }
