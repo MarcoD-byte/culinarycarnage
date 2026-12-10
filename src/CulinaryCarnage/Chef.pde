@@ -4,18 +4,14 @@ class Chef {
   // member variables
   PApplet parent;
 
-  int x, y, meleeX, meleeY, angle, health, meleeDamage, speed, meleeCooldown, meleeAnim, dashSpeed, dashX, dashY, dashCooldown, c1;
+  int x, y, meleeX, meleeY, angle, health, meleeDamage, speed, meleeCooldown, meleeAnim, dashX, dashY, dashCooldown, c1;
   float meleeAngle;
   PImage front, back, left, right;
   Timer playerInvFrames;
 
   Gif walkr, walkl, walkup, walkd;
 
-  boolean movingUp = false;
-  boolean movingDown = false;
-  boolean movingRight = false;
-  boolean movingLeft = false;
-  boolean attacking = false;
+  boolean movingUp = false, movingDown = false, movingRight = false, movingLeft = false, attacking = false;
 
   // Construct member variables
   Chef(PApplet app) {
@@ -32,7 +28,6 @@ class Chef {
     meleeAngle = 0;
     dashCooldown = 125;
     c1 = 255;
-    dashSpeed = 14;
     dashX = 90;
     dashY = 90;
 
@@ -232,10 +227,10 @@ class Chef {
       x += dashX;
     }
 
-    if (movingUp && movingRight == true || movingUp && movingLeft == true) {
+    if (movingUp && movingRight || movingUp && movingLeft) {
       y -= dashY;
     }
-    if (movingDown && movingRight == true || movingDown && movingLeft == true) {
+    if (movingDown && movingRight || movingDown && movingLeft) {
       y += dashY;
     }
   }
