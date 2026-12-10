@@ -130,6 +130,7 @@ void draw() {
       if (l1.finishedLastLevel) level = 99;
       else if (!l1.finishedLastLevel && level == 100 || level == 99) {
         pu01.reset();
+        ui.mtint = false;
         level = 0;
       } else {
         level++;
