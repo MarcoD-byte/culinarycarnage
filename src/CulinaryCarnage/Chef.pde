@@ -1,7 +1,5 @@
 // Franklin Roth
-
 class Chef {
-  // member variables
   PApplet parent;
 
   int x, y, meleeX, meleeY, angle, health, speed, meleeCooldown, meleeAnim, dashX, dashY, dashCooldown, c1;
@@ -13,7 +11,6 @@ class Chef {
 
   boolean movingUp = false, movingDown = false, movingRight = false, movingLeft = false, attacking = false;
 
-  // Construct member variables
   Chef(PApplet app) {
     x = width/2;
     y = width/2;
@@ -49,7 +46,6 @@ class Chef {
   }
 
   void display() {
-
     imageMode(CENTER);
     tint(255, c1, c1);
 
@@ -77,12 +73,9 @@ class Chef {
     if (attacking == true) {
       attack.play();
       pushMatrix();
-
       translate(meleeX, meleeY);
       rotate(meleeAngle);
-
       image(attack, 0, 0);
-
       popMatrix();
       if (attack.currentFrame()>=3) {
         attacking = false;
@@ -93,8 +86,6 @@ class Chef {
     }
     noTint();
   }
-
-  // Member methods
 
   void update() {
     meleeAnim--;
