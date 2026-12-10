@@ -115,40 +115,40 @@ class Chef {
       meleeX = x + 28;
       meleeY = y;
     }
-    if (movingUp && movingRight == true) {
+    if (movingUp && movingRight) {
       meleeAngle = HALF_PI/2;
       meleeX = x + 28;
       meleeY = y - 28;
     }
-    if (movingUp && movingLeft == true) {
+    if (movingUp && movingLeft) {
       meleeAngle = -HALF_PI/2;
       meleeX = x - 28;
       meleeY = y - 28;
     }
-    if (movingDown && movingRight == true) {
+    if (movingDown && movingRight) {
       meleeAngle = 10200;
       meleeX = x + 28;
       meleeY = y + 28;
     }
-    if (movingDown && movingLeft == true) {
+    if (movingDown && movingLeft) {
       meleeAngle = -10200;
       meleeX = x - 28;
       meleeY = y + 28;
     }
 
-    if (movingUp == true) {
+    if (movingUp) {
       angle = 2;
       y -= speed;
     }
-    if (movingDown == true) {
+    if (movingDown) {
       angle = 1;
       y += speed;
     }
-    if (movingLeft == true) {
+    if (movingLeft) {
       angle = 3;
       x -= speed;
     }
-    if (movingRight == true) {
+    if (movingRight) {
       angle = 4;
       x += speed;
     }
