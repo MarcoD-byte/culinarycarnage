@@ -16,6 +16,7 @@ class PowerUp {
     size = 10;
     this.type = type;
     cooldown = 75;
+    //speed = 5;
     chestCi = loadImage("chestC.png");
     chestOi = loadImage("chestO.png");
     p1created = false;
@@ -56,6 +57,7 @@ class PowerUp {
   }
   
   void reset(){
+    speed = 5;
     cooldown = 75;
     p1created = false;
     p2created = false;
