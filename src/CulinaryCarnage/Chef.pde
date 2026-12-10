@@ -6,10 +6,9 @@ class Chef {
   float meleeAngle;
   PImage front, back, left, right;
   Timer playerInvFrames;
+  boolean movingUp = false, movingDown = false, movingRight = false, movingLeft = false, attacking = false;
 
   Gif walkr, walkl, walkup, walkd;
-
-  boolean movingUp = false, movingDown = false, movingRight = false, movingLeft = false, attacking = false;
 
   Chef(PApplet app) {
     x = width/2;
