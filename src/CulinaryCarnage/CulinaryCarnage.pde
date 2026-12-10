@@ -74,7 +74,9 @@ void draw() {
           liveCoin.add(new Coin(e.x, e.y));
           liveCoin.add(new Coin(e.x, e.y));
           liveCoin.add(new Coin(e.x, e.y));
-
+          enemies.add(new Enemy(e.x+70,e.y,3));
+          enemies.add(new Enemy(e.x,e.y-70,3));
+          enemies.add(new Enemy(e.x-70,e.y+70,3));
           //ui.money +=5;
         }
         enemies.remove(e);
