@@ -1,10 +1,13 @@
 //Sarah Zhang
-//To do: make powerup effects work
+//To do: replace image placeholders, make powerup effects work
+//possibly add a interaction function?
 class PowerUp {
   int x, y, size, health, speed, harm, cooldown;
-  boolean isHit, isCollected, isOpen, p1created, p2created;
+  boolean isHit, isCollected, isOpen, p1created, p2created, p3created;
   char type;
   PImage powUpi, chestCi, chestOi;
+
+  //member variables
 
   // constructor
   PowerUp(int x, int y, char type) {
@@ -17,6 +20,7 @@ class PowerUp {
     chestOi = loadImage("chestO.png");
     p1created = false;
     p2created = false;
+    p3created = false;
     if (type == 'a') {
       powUpi =  loadImage("cdPU.png");
     } else if (type == 'b') {
@@ -28,35 +32,34 @@ class PowerUp {
   //member methods
   void display() {
     fill(255);
-    imageMode(CENTER);
-    image(powUpi,x,y);
+    textSize(12);
     if (isOpen == true) {
       image(chestOi, x, y);
       if (isClose(player) == true) {
-        text("F to collect", x, y-30);
+        text("F to collect", x, y-20);
         if(type == 'a'){
-        text("Attack Cooldown - 10", x, y-50);
+        text("Attack Cooldown - 10", x, y-30);
         }else if (type == 'b'){
-        text("Speed + 10", x, y-50);
+        text("Speed + 2", x, y-30);
         }
       }
     }
-    if (type == 'a') {
-      //replace placeholders
-      fill(5);
-      ellipse(x, y, size, size);
-    } else if (type == 'b') {
-      //replace placeholders
-      fill(100);
-      ellipse(x, y, size, size);
-    }
+    imageMode(CENTER);
+    image(powUpi,x,y,10,10);
     if (isOpen == false) {
-
+      fill(255);
       image(chestCi, x, y);
       if (isClose(player) == true) {
         text("F to open", x, y-30);
       }
     }
+  }
+  
+  void reset(){
+    cooldown = 75;
+    p1created = false;
+    p2created = false;
+    p3created = false;
   }
 
   boolean isHit(Chef player) {
