@@ -4,7 +4,7 @@ class Chef {
   // member variables
   PApplet parent;
 
-  int x, y, meleeX, meleeY, angle, health, meleeDamage, speed, meleeCooldown, meleeAnim, dashX, dashY, dashCooldown, c1;
+  int x, y, meleeX, meleeY, angle, health, speed, meleeCooldown, meleeAnim, dashX, dashY, dashCooldown, c1;
   float meleeAngle;
   PImage front, back, left, right;
   Timer playerInvFrames;
@@ -21,7 +21,6 @@ class Chef {
     meleeY = 0;
     angle = 1;
     health = 3;
-    meleeDamage = 30;
     speed = 3;
     meleeCooldown = 75;
     meleeAnim = 25;
