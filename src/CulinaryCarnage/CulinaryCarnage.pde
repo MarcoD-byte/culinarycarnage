@@ -29,7 +29,7 @@ void setup() {
   heart = new Gif(this, "heart.gif");
   coin  = new Gif (this, "coin.gif");
   pu01 = new PowerUp(0,0 ,'a');
-  powups.add( new PowerUp (width/3, height/2, 'a'));
+  //powups.add( new PowerUp (width/3, height/2, 'a'));
 }
 
 
@@ -96,7 +96,8 @@ void draw() {
         powups.remove(p);
         ui.mtint = true;
       } else if (p.type == 'b') {
-        player.speed += 1;
+        pu01.speed = 4;
+        player.speed = pu01.speed;
         powups.remove(p);
       }
     }
@@ -125,6 +126,7 @@ void draw() {
       l1.currentEnemyCount=0;
       player.relocate(25, 3*height/4);
       enemies.clear();
+      powups.clear();
       if (l1.finishedLastLevel) level = 99;
       else if (!l1.finishedLastLevel && level == 100 || level == 99) {
         pu01.reset();
