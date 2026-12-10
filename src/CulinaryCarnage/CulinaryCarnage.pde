@@ -96,17 +96,27 @@ void draw() {
         powups.remove(p);
         ui.mtint = true;
       } else if (p.type == 'b') {
-        //code for powerup b
+        player.speed += 1;
+        powups.remove(p);
       }
     }
   }
 
   //PowerUp creation
-    if(l1.levelComplete()&& level ==1 && pu01.p1created == false) {
+ if(l1.levelComplete()&& level ==1 && pu01.p1created == false) {
     powups.add( new PowerUp (width*2/3, height/2, 'a'));
     pu01.p1created = true;
-    }
-
+  }
+  
+ if(l1.levelComplete()&& level ==2 && pu01.p2created == false) {
+    powups.add( new PowerUp (width*2/3, height/2, 'b'));
+    pu01.p2created = true;
+  }
+  
+ if(l1.levelComplete()&& level ==3 && pu01.p3created == false) {
+    powups.add( new PowerUp (width*2/3, height/2, 'a'));
+    pu01.p3created = true;
+  }
 
     // manage player movenemtn between levels
  if (player.atREdge()) {
@@ -117,6 +127,7 @@ void draw() {
       enemies.clear();
       if (l1.finishedLastLevel) level = 99;
       else if (!l1.finishedLastLevel && level == 100 || level == 99) {
+        pu01.reset();
         level = 0;
       } else {
         level++;
