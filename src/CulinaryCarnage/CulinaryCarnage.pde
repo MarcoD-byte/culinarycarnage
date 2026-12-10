@@ -8,11 +8,15 @@ UI ui;
 PowerUp pu01, p;
 ArrayList<Enemy> enemies = new ArrayList <Enemy>();
 ArrayList<PowerUp> powups = new ArrayList <PowerUp>();
+ArrayList <Coin> liveCoin = new ArrayList <Coin>();
+
 
 import gifAnimation.*;
 
 Gif attack;
 Gif heart;
+Gif coin;
+
 
 void setup() {
   background(220);
@@ -23,6 +27,7 @@ void setup() {
   ui = new UI(player.health);
   attack = new Gif(this, "Melee.gif");
   heart = new Gif(this, "heart.gif");
+  coin  = new Gif (this, "coin.gif");
   pu01 = new PowerUp(0,0 ,'a');
   powups.add( new PowerUp (width/3, height/2, 'a'));
 }
@@ -56,19 +61,25 @@ void draw() {
     if (e.health < 1) {
       enemies.remove(e);
       if (e.health < 1) {
-            enemies.remove(e);
-            if (e.type == 1) {
-              ui.money ++;
-            }else if (e.type == 2){
-             ui.money+=2; 
-            } 
-          }
-        if (e.type == 4){
-         enemies.add(new Enemy(e.x+70,e.y,3));
-         enemies.add(new Enemy(e.x,e.y-70,3));
-         enemies.add(new Enemy(e.x-70,e.y+70,3));
-       }
+          
+          if (e.type == 1) {
+          liveCoin.add(new Coin(e.x, e.y));
+        } else if (e.type == 2) {
+          liveCoin.add(new Coin(e.x, e.y));
+          liveCoin.add(new Coin (e.x, e.y));
+          //ui.money+=3;
+        } else if (e.type == 3) {
+          //ui.money ++;
+        } else if (e.type == 4) {
+          liveCoin.add(new Coin(e.x, e.y));
+          liveCoin.add(new Coin(e.x, e.y));
+          liveCoin.add(new Coin(e.x, e.y));
+
+          //ui.money +=5;
+        }
+        enemies.remove(e);
       }
+    }
   }
 
  //PowerUp display & collision 
@@ -122,7 +133,15 @@ void draw() {
     player.movingDown =  false;
     player.relocate(player.x, height-25);
    }
-  
+  // update coins
+  for (int i=0; i< liveCoin.size(); i++) {
+    Coin  c = liveCoin.get(i);
+    c.display();
+    if (c.isCollided(player.x, player.y)) {
+      ui.money++;
+      liveCoin.remove(c);
+    }
+  }
   
 }
 
