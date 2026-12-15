@@ -51,23 +51,26 @@ void draw() {
     e.move();
     e.attack();
     if (e.spawnEnemies1 == true) {
-      enemies.add(new Enemy(300,400,3));
-      enemies.add(new Enemy(400,500,1));
-      enemies.add(new Enemy(400,400,1));
+      enemies.add(new Enemy(10,400,3));
+      enemies.add(new Enemy(800,500,1));
+      enemies.add(new Enemy(100,400,1));
       e.spawnEnemies1 = false;
     }
     if (e.spawnEnemies1 == true) {
-      enemies.add(new Enemy(300,400,3));
-      enemies.add(new Enemy(400,500,3));
-      enemies.add(new Enemy(400,400,2));
+      enemies.add(new Enemy(10,400,3));
+      enemies.add(new Enemy(800,500,3));
+      enemies.add(new Enemy(800,400,2));
       e.spawnEnemies2 = false;
     }
     if (e.spawnProjectiles == true) {
       enemies.add(new Enemy(e.x, e.y, 6));
-      enemies.add(new Enemy(e.x, e.y+50, 6));
-      enemies.add(new Enemy(e.x, e.y+100, 6));
+      enemies.add(new Enemy(e.x, e.y-100, 6));
+      enemies.add(new Enemy(e.x, e.y-200, 6));
 
       e.spawnProjectiles = false;
+    }
+    if (e.y > 5000) {
+      enemies.remove(e);
     }
     println(e.x + " " + e.y);
     if (e.isHitPlayer(player) == true) {
