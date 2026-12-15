@@ -61,7 +61,7 @@ class Enemy {
       attackCooldownTime = 1000;
     }
     if (type == 5) {
-      enemyImage = loadImage("potato.png");
+      enemyImage = loadImage("pot.png");
       speed = 4;
       size = 250;
       maxHealth = 20;
