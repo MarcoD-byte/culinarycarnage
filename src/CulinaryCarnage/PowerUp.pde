@@ -1,13 +1,12 @@
 //Sarah Zhang
-//To do: replace image placeholders, make powerup effects work
-//possibly add a interaction function?
+//
 class PowerUp {
+  
+  //member variables
   int x, y, size, health, speed, harm, cooldown;
   boolean isHit, isCollected, isOpen, p1created, p2created, p3created;
   char type;
   PImage powUpi, chestCi, chestOi;
-
-  //member variables
 
   // constructor
   PowerUp(int x, int y, char type) {
@@ -26,10 +25,13 @@ class PowerUp {
       powUpi =  loadImage("cdPU.png");
     } else if (type == 'b') {
       powUpi =  loadImage("speedPU.png");
+    } else if (type == 'c') {
+      powUpi =  loadImage("healthPU.png");
     }
     isOpen = false;
     isCollected = false;
   }
+  
   //member methods
   void display() {
     fill(255);
@@ -42,6 +44,8 @@ class PowerUp {
         text("Attack Cooldown - 10", x, y-30);
         }else if (type == 'b'){
         text("Speed + 2", x, y-30);
+        }else if (type == 'c'){
+        text("+ Health", x, y-30);
         }
       }
     }
@@ -57,7 +61,6 @@ class PowerUp {
   }
   
   void reset(){
-    speed = 5;
     cooldown = 75;
     p1created = false;
     p2created = false;
