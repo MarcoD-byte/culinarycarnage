@@ -39,6 +39,7 @@ class Level {
       text("Use space\nto attack", 2* width/3, 500);
       text("Enter kitchen\nhere", width-150, height/2-(height/5));
       text("Defeat All enemies \n to progress", width/2-50, height/2-50);
+      text("Press 't' to spend\n4 coins and heal 1 heart", 200, 550);
       for (int i =0; i<4; i++) {
         triangle (width-(25*i) -125, height/2-25, width -(25*i) -125, height/2 -75, width - (25*i)-100, height/2-50);
       }
@@ -50,7 +51,7 @@ class Level {
       background(bg);
       prompt(x);
       spawn(level);
-      if (level == levelEnemyCounts.size() && levelComplete()) {
+      if (level-1 == levelEnemyCounts.size() && levelComplete()) {
         finishedLastLevel = true;
       }
     } else if (level ==99) {
