@@ -69,7 +69,7 @@ void draw() {
 
       e.spawnProjectiles = false;
     }
-    if (e.y > 5000) {
+    if (e.y > 1500) {
       enemies.remove(e);
     }
     println(e.x + " " + e.y);
