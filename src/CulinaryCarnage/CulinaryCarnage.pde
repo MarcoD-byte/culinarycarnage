@@ -229,6 +229,7 @@ void keyPressed() {
       }
     }
   }
+if (key == 't') player.health ++;
 
   if (keyCode == 16) {
     if (player.dashCooldown < 1) {
