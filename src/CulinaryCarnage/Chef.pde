@@ -71,9 +71,6 @@ class Chef {
     meleeAnim--;
     meleeCooldown--;
     dashCooldown--;
-    if (health > 3) {
-      health = 3;
-    }
     if (playerInvFrames.isFinished() == true) {
       c1 = 255;
     }
