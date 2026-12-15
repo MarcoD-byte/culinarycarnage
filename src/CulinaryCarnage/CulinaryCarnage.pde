@@ -155,6 +155,7 @@ for (int i = 0; i<powups.size(); i++) {
       if (l1.finishedLastLevel) level = 99;
       else if (!l1.finishedLastLevel && level == 100 || level == 99) {
         pu01.reset();
+        player.speed = 3;
         ui.mtint = false;
         level = 0;
       } else {
