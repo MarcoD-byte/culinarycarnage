@@ -174,6 +174,10 @@ for (int i = 0; i<powups.size(); i++) {
     player.movingDown =  false;
     player.relocate(player.x, height-25);
    }
+   if (player.x<20) {
+    player.movingLeft = false;
+    player.relocate(player.x+20, player.y);
+  }
   // update coins
   for (int i=0; i< liveCoin.size(); i++) {
     Coin  c = liveCoin.get(i);
