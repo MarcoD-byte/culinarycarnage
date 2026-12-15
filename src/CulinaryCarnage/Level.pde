@@ -6,10 +6,10 @@ class Level {
   boolean dead, win, finishedLastLevel;
 
   Level () {
-    levelEnemyCounts = new IntList(0, 1, 1, 2);
-    enemyxPosition = new IntList(400, 400, 400, 400);
-    enemyyPosition = new IntList(height/3, 2*height/3, 100, 500);
-    enemyType = new IntList(1, 2, 1, 2);
+    levelEnemyCounts = new IntList(0, 1, 1, 2, 1, 1);
+    enemyxPosition = new IntList(400, 400, 400, 400, 400, width/2);
+    enemyyPosition = new IntList(height/3, 2*height/3, 100, 500, 500, 500);
+    enemyType = new IntList(1, 2, 1, 2, 4, 5);
     currentEnemyCount = 0;
     bg = loadImage("bg.png");
     bg.resize(800, 800);
@@ -38,6 +38,7 @@ class Level {
       text("Move with\nWASD", width/3, 150);
       text("Use space\nto attack", 2* width/3, 500);
       text("Enter kitchen\nhere", width-150, height/2-(height/5));
+      text("Defeat All enemies \n to progress", width/2-50, height/2-50);
       for (int i =0; i<4; i++) {
         triangle (width-(25*i) -125, height/2-25, width -(25*i) -125, height/2 -75, width - (25*i)-100, height/2-50);
       }
@@ -49,8 +50,8 @@ class Level {
       background(bg);
       prompt(x);
       spawn(level);
-      if (level ==3 && levelComplete()){
-       finishedLastLevel = true; 
+      if (level == levelEnemyCounts.size() && levelComplete()) {
+        finishedLastLevel = true;
       }
     } else if (level ==99) {
       // Win screen
