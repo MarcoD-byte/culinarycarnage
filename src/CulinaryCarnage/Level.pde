@@ -2,7 +2,7 @@
 class Level {
   int level, currentEnemyCount, x;
   IntList enemyxPosition, enemyyPosition, levelEnemyCounts, enemyType;
-  PImage L1, L2, L3;
+  PImage L1, L2, L3, sc;
   boolean dead, win, finishedLastLevel;
 
   Level () {
@@ -11,6 +11,7 @@ class Level {
     enemyyPosition = new IntList(height/3, 2*height/3, 100, 500, 500, 500);
     enemyType = new IntList(1, 2, 1, 2, 4, 5);
     currentEnemyCount = 0;
+    sc = loadImage("startscreen.png");
     L1 = loadImage("L1.png");
     L1.resize(800, 800);
     L2 = loadImage("L2.png");
@@ -34,7 +35,7 @@ class Level {
       enemies.clear();
       spawn(0);
       //replace background with image
-      background(L1);
+      background(sc);
       fill(#E89921, 95);
       textSize(30);
       textAlign(CENTER);
