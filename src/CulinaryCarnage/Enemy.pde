@@ -62,7 +62,7 @@ class Enemy {
     }
     if (type == 5) {
       enemyImage = loadImage("potato.png");
-      speed = 1;
+      speed = 4;
       size = 250;
       maxHealth = 20;
       health = 20;
@@ -72,9 +72,9 @@ class Enemy {
       bossAttackType = 1;
     }
     if (type == 6) {
-      enemyImage = loadImage("potato.png");
+      enemyImage = loadImage("slop.png");
       speed = 4;
-      size = 25;
+      size = 50;
       maxHealth = 200;
       health = 200;
       damage = 2;
@@ -133,9 +133,9 @@ class Enemy {
 
       if (type == 5) {
         if (x <= 0 + size/2) {
-          speed = 1;
+          speed = 4;
         } else if (x >= 800 - size/2) {
-          speed = -1;
+          speed = -4;
         }
         x += speed;
         y = 200;
@@ -212,7 +212,6 @@ class Enemy {
             }
             if (bossAttackType == 3) {
               //waits
-              isAttacking = false;
             }
             if (bossAttackType == 4) {
               //spawns carrots & potatoes
@@ -243,7 +242,6 @@ class Enemy {
             }
             if (bossAttackType == 10) {
               //waits
-              isAttacking = false;
             }
           }
         }
@@ -299,7 +297,12 @@ class Enemy {
 
         //boss attack sequence
         if (type == 5) {
-          y += 5;
+          if (bossAttackType == 2) {
+            y += 5;
+          }
+          if (bossAttackType == 9) {
+            y += 5;
+          }
         }
       }
     }
