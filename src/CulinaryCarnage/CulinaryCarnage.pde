@@ -58,8 +58,8 @@ void draw() {
     }
     if (e.spawnEnemies2 == true) {
       enemies.add(new Enemy(10,400,3));
-      enemies.add(new Enemy(800,500,3));
-      enemies.add(new Enemy(800,400,2));
+      enemies.add(new Enemy(800,500,1));
+      enemies.add(new Enemy(800,400,1));
       e.spawnEnemies2 = false;
     }
     if (e.spawnProjectiles == true) {
