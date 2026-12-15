@@ -2,7 +2,7 @@
 class Level {
   int level, currentEnemyCount, x;
   IntList enemyxPosition, enemyyPosition, levelEnemyCounts, enemyType;
-  PImage bg;
+  PImage L1, L2, L3;
   boolean dead, win, finishedLastLevel;
 
   Level () {
@@ -11,8 +11,12 @@ class Level {
     enemyyPosition = new IntList(height/3, 2*height/3, 100, 500, 500, 500);
     enemyType = new IntList(1, 2, 1, 2, 4, 5);
     currentEnemyCount = 0;
-    bg = loadImage("bg.png");
-    bg.resize(800, 800);
+    L1 = loadImage("L1.png");
+    L1.resize(800, 800);
+    L2 = loadImage("L2.png");
+    L2.resize(800, 800);
+    L3 = loadImage("L3.png");
+    L3.resize(800, 800);
     dead = false;
     win = false;
     finishedLastLevel = false;
@@ -30,7 +34,7 @@ class Level {
       enemies.clear();
       spawn(0);
       //replace background with image
-      background(bg);
+      background(L1);
       fill(#E89921, 95);
       textSize(30);
       textAlign(CENTER);
@@ -48,7 +52,9 @@ class Level {
       text("Game made by Franklin, Jonah, Marco, and Sarah", width/2, height-100);
     } else if (level <99) {
       // First level
-      background(bg);
+      if (level == 1 || level== 4 || level== 7) background(L1);
+      if (level == 2 || level== 5 || level== 8) background (L2);
+      if (level == 3 || level== 6 ||level==  9) background (L3);
       prompt(x);
       spawn(level);
       if (level-1 == levelEnemyCounts.size() && levelComplete()) {
