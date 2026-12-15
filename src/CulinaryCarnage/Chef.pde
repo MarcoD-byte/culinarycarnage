@@ -1,39 +1,20 @@
 // Franklin Roth
 class Chef {
   PApplet parent;
-
-  int x, y, meleeX, meleeY, angle, health, speed, meleeCooldown, meleeAnim, dashX, dashY, dashCooldown, c1;
-  float meleeAngle;
+  int x = width/2, y = width/2, meleeX = 0, meleeY = 0, angle = 1, health = 3, speed = 3, meleeCooldown = 75, meleeAnim = 25, dashX = 90, dashY = 90, dashCooldown = 125, c1 = 255;
+  float meleeAngle = 0;
   PImage front, back, left, right;
   Timer playerInvFrames;
   boolean movingUp = false, movingDown = false, movingRight = false, movingLeft = false, attacking = false;
-
   Gif walkr, walkl, walkup, walkd;
 
   Chef(PApplet app) {
-    x = width/2;
-    y = width/2;
-    meleeX = 0;
-    meleeY = 0;
-    angle = 1;
-    health = 3;
-    speed = 3;
-    meleeCooldown = 75;
-    meleeAnim = 25;
-    meleeAngle = 0;
-    dashCooldown = 125;
-    c1 = 255;
-    dashX = 90;
-    dashY = 90;
-
     playerInvFrames = new Timer(1000);
     playerInvFrames.start();
-
     front = loadImage("front-1x.png");
     back = loadImage("back-1x.png");
     left = loadImage("left-1x.png");
     right = loadImage("right-1x.png");
-
     walkr = new Gif(app, "walkr.gif");
     walkr.play();
     walkl = new Gif(app, "walkl.gif");
@@ -65,7 +46,7 @@ class Chef {
     }
     if (angle == 4 && movingRight == true) {
       image(walkr, x, y);
-    } else if (angle == 4 && movingRight == false) {
+    } else if (angle == 4) {
       image(right, x, y);
     }
 
@@ -90,10 +71,10 @@ class Chef {
     meleeAnim--;
     meleeCooldown--;
     dashCooldown--;
+
     if (playerInvFrames.isFinished() == true) {
       c1 = 255;
     }
-
     if (angle == 2) {
       meleeAngle = 0;
       meleeY = y - 28;
@@ -134,7 +115,6 @@ class Chef {
       meleeX = x - 28;
       meleeY = y + 28;
     }
-
     if (movingUp) {
       angle = 2;
       y -= speed;
@@ -178,7 +158,6 @@ class Chef {
     if (player.meleeCooldown < 1) {
       meleeCooldown = pu01.cooldown;
       meleeAnim--;
-
       if (player.meleeAnim == 0) {
         attack.stop();
         meleeAnim = 25;
