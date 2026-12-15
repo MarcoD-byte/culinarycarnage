@@ -230,7 +230,7 @@ void keyPressed() {
     }
   }
 if (key == 't') {
-    if (ui.money >= 4) { 
+    if (ui.money >= 4 && player.health < 3) { 
       player.health ++; 
       ui.money -= 4;
     }
