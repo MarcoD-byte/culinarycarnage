@@ -229,7 +229,11 @@ void keyPressed() {
       }
     }
   }
-if (key == 't') player.health ++;
+if (key == 't') {
+    if (ui.money >= 4) { 
+      player.health ++; 
+      ui.money -= 4;
+    }
 
   if (keyCode == 16) {
     if (player.dashCooldown < 1) {
