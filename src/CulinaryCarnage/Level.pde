@@ -58,24 +58,24 @@ class Level {
       if (level == 3 || level== 6 ||level==  9) background (L3);
       prompt(x);
       spawn(level);
-      if (level-1 == levelEnemyCounts.size() && levelComplete()) {
+     if (level+1 >= levelEnemyCounts.size() && levelComplete()) {
         finishedLastLevel = true;
       }
+      println(finishedLastLevel);
     } else if (level ==99) {
       // Win screen
       win = true;
+      enemies.clear();
       background(100);
       fill(25);
       textSize(30);
-
       text("You win!!!", width/2, height/2-50);
       text("You have $" + ui.money + " coins", width/2, height/2+50);
       fill(175);
       textSize(15);
       text("Walk right to restart", width/2, height - 100);
-
-
       finishedLastLevel = false;
+      
     } else if (level ==100) {
       // You died end screen
       enemies.clear();
