@@ -234,6 +234,7 @@ if (key == 't') {
       player.health ++; 
       ui.money -= 4;
     }
+}
 
   if (keyCode == 16) {
     if (player.dashCooldown < 1) {
