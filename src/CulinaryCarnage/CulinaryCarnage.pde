@@ -107,7 +107,7 @@ void draw() {
   }
 
  //PowerUp display & collision 
-  for (int i = 0; i<powups.size(); i++) {
+for (int i = 0; i<powups.size(); i++) {
     PowerUp p = powups.get(i);
 
     if (p.isCollected == true) {
@@ -120,6 +120,9 @@ void draw() {
       } else if (p.type == 'b') {
         pu01.speed = 4;
         player.speed = pu01.speed;
+        powups.remove(p);
+      }else if (p.type == 'c') {
+        player.health = 3;
         powups.remove(p);
       }
     }
