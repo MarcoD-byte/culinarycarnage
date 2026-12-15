@@ -211,6 +211,7 @@ class Enemy {
               //charge
             }
             if (bossAttackType == 3) {
+              spawnProjectiles = true;
               //waits
             }
             if (bossAttackType == 4) {
@@ -220,6 +221,7 @@ class Enemy {
             }
             if (bossAttackType == 5) {
               //waits
+              spawnProjectiles = true;
               isAttacking = false;
             }
             if (bossAttackType == 6) {
@@ -241,6 +243,7 @@ class Enemy {
               //charge
             }
             if (bossAttackType == 10) {
+              spawnProjectiles = true;
               //waits
             }
           }
