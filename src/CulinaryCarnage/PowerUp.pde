@@ -39,13 +39,13 @@ class PowerUp {
     if (isOpen == true) {
       image(chestOi, x, y);
       if (isClose(player) == true) {
-        text("F to collect", x, y-20);
+        text("F to Collect", x, y-20);
         if(type == 'a'){
         text("Attack Cooldown - 10", x, y-30);
         }else if (type == 'b'){
-        text("Speed + 2", x, y-30);
+        text("Speed + 1", x, y-30);
         }else if (type == 'c'){
-        text("+ Health", x, y-30);
+        text("Refill Health", x, y-30);
         }
       }
     }
@@ -55,7 +55,7 @@ class PowerUp {
       fill(255);
       image(chestCi, x, y);
       if (isClose(player) == true) {
-        text("F to open", x, y-30);
+        text("F to Open", x, y-30);
       }
     }
   }
