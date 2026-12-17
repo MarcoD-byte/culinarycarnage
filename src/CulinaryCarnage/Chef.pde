@@ -1,14 +1,23 @@
 // Franklin Roth
 class Chef {
   PApplet parent;
-  int x = width/2, y = width/2, meleeX = 0, meleeY = 0, angle = 1, health = 3, speed = 3, meleeCooldown = 75, meleeAnim = 25, dashX = 90, dashY = 90, dashCooldown = 125, c1 = 255;
-  float meleeAngle = 0;
+  int x, y, meleeX, meleeY, angle, health, speed, meleeCooldown, meleeAnim, dashX, dashY, dashCooldown, c1;
+  float meleeAngle;
   PImage front, back, left, right;
   Timer playerInvFrames;
   boolean movingUp = false, movingDown = false, movingRight = false, movingLeft = false, attacking = false;
   Gif walkr, walkl, walkup, walkd;
 
   Chef(PApplet app) {
+    x = width/2;
+    y = width/2;
+    angle = 1;
+    health = 3;
+    speed = 3;
+    meleeAnim = 25;
+    dashX = 90;
+    dashY = 90;
+    c1 = 255;
     playerInvFrames = new Timer(1000);
     playerInvFrames.start();
     front = loadImage("front-1x.png");
@@ -28,29 +37,28 @@ class Chef {
   void display() {
     imageMode(CENTER);
     tint(255, c1, c1);
-
-    if (angle == 1 && movingDown == true) {
+    if (angle == 1 && movingDown) {
       image(walkd, x, y);
     } else if (angle == 1) {
       image(front, x, y);
     }
-    if (angle == 2 && movingUp == true) {
+    if (angle == 2 && movingUp) {
       image(walkup, x, y);
     } else if (angle == 2) {
       image(back, x, y);
     }
-    if (angle == 3 && movingLeft == true) {
+    if (angle == 3 && movingLeft) {
       image(walkl, x, y);
     } else if (angle == 3) {
       image(left, x, y);
     }
-    if (angle == 4 && movingRight == true) {
+    if (angle == 4 && movingRight) {
       image(walkr, x, y);
     } else if (angle == 4) {
       image(right, x, y);
     }
 
-    if (attacking == true) {
+    if (attacking) {
       attack.play();
       pushMatrix();
       translate(meleeX, meleeY);
@@ -61,7 +69,7 @@ class Chef {
         attacking = false;
       }
     }
-    if (attacking == false) {
+    if (!attacking) {
       attack.noLoop();
     }
     noTint();
@@ -71,7 +79,7 @@ class Chef {
     meleeAnim--;
     meleeCooldown--;
     dashCooldown--;
-    if (playerInvFrames.isFinished() == true) {
+    if (playerInvFrames.isFinished()) {
       c1 = 255;
     }
     if (angle == 2) {
@@ -171,7 +179,7 @@ class Chef {
   }
 
   void takeDamage(int d) {
-    if (playerInvFrames.isFinished() == true) {
+    if (playerInvFrames.isFinished()) {
       health -= d;
       c1 = 170;
       playerInvFrames.start();
