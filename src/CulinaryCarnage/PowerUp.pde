@@ -67,15 +67,6 @@ class PowerUp {
     p3created = false;
   }
 
-  boolean isHit(Chef player) {
-    float d = dist(x, y, player.x, player.y);
-    if (d<25) {
-      return true;
-    } else {
-      return false;
-    }
-  }
-
   boolean isClose(Chef player) {
     float d = dist(x, y, player.x, player.y);
     if (d<100) {
